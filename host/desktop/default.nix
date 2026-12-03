@@ -6,15 +6,15 @@ let
 in
 {
   imports =[ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      ./../../modules/core
-      ./../../modules/common/flatpak
-      ./../../modules/common/gaming
-      ./../../modules/common/spotify
-      ./../../modules/common/mango
-      ./../../modules/common/noctalia
-      ./../../modules/common/waydroid
-      ./../../modules/common/vm
+    ./hardware-configuration.nix
+    ./../../modules/core
+    ./../../modules/common/flatpak
+    ./../../modules/common/gaming
+    ./../../modules/common/spotify
+    ./../../modules/common/mango
+    ./../../modules/common/noctalia
+    #./../../modules/common/waydroid
+    #./../../modules/common/vm
     #./../../modules/common/ollama
 
   ];
@@ -65,6 +65,7 @@ in
 
   programs.zsh.enable = true;
   users.defaultUserShell = pkgs.zsh;
+  services.crossmacro.users = ["nykta"];
 
   # Sets user
   users.users.nykta = {
@@ -78,6 +79,7 @@ in
   environment.systemPackages = with pkgs; [
     nixd
     nil
+    polkit
   ];
 
   nix.settings.experimental-features = ["nix-command" "flakes" ];

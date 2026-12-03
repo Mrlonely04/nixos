@@ -51,15 +51,16 @@
 
   # Packages that will come with the user
   home.packages = with pkgs; [
-   git
-   tree
-   htop
-   vesktop
-   protonplus
-   heroic
-   prismlauncher
-   bottles
-   lmstudio
-   wine
+    git
+    tree
+    htop
+    vesktop
+    protonplus
+    heroic
+    prismlauncher
+    bottles
+    lmstudio
+    wine
+    crossmacro
   ];
 }
