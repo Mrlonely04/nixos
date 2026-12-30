@@ -14,8 +14,8 @@
       lang.python.enable = true;
     };
 
-      # IMPORTANT: Extras don't install treesitter parsers automatically
-      # You must add them manually for syntax highlighting
+    # IMPORTANT: Extras don't install treesitter parsers automatically
+    # You must add them manually for syntax highlighting
   };
 
   # Basic user info
@@ -28,25 +28,25 @@
   programs.zsh = {
     enable = true;
     enableCompletion = true;
-		shellAliases = {
+    shellAliases = {
       update = "nix flake update";
-			rebuild = "sudo nixos-rebuild switch --flake ~/nixos#desktop";
+      rebuild = "sudo nixos-rebuild switch --flake ~/nixos#desktop";
       clean = "nix-collect-garbage -d";
       Sclean = "sudo nix-collect-garbage -d";
       list-gen = "nixos-rebuild list-generations";
-		};
-		profileExtra = ''
-			if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTR" = 1 ]; then
-			exec uwsm start -S hyprland-uwsm.desktop
-			fi
-		'';
+    };
+    profileExtra = ''
+      			if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTR" = 1 ]; then
+      			exec uwsm start -S hyprland-uwsm.desktop
+      			fi
+      		'';
     oh-my-zsh = {
       enable = true;
       plugins = [
-        "git"         # also requires `programs.git.enable = true;`
+        "git" # also requires `programs.git.enable = true;`
       ];
       theme = "robbyrussell";
-     };
+    };
   };
 
   # Packages that will come with the user

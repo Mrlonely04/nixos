@@ -1,5 +1,8 @@
 {
-   programs.steam = {
+  programs.steam = {
+    enable = true;
+    protontricks = {
       enable = true;
-   };
+    };
+  };
 }

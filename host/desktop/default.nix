@@ -5,7 +5,8 @@ let
   KEY_FILE = "id_ed25519"; # or whatever key file\
 in
 {
-  imports =[ # Include the results of the hardware scan.
+  imports = [
+    # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./../../modules/core
     ./../../modules/common/flatpak
@@ -53,7 +54,10 @@ in
 
   programs.nix-ld = {
     enable = true;
-    libraries = [ pkgs.nixd pkgs.nil ];
+    libraries = [
+      pkgs.nixd
+      pkgs.nil
+    ];
   };
   # allows unfree pkgs
   nixpkgs.config.allowUnfree = true;
@@ -65,13 +69,16 @@ in
 
   programs.zsh.enable = true;
   users.defaultUserShell = pkgs.zsh;
-  services.crossmacro.users = ["nykta"];
+  services.crossmacro.users = [ "nykta" ];
 
   # Sets user
   users.users.nykta = {
     uid = USER_ID;
     isNormalUser = true;
-    extraGroups = [ "wheel" "libvirtd" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [
+      "wheel"
+      "libvirtd"
+    ]; # Enable ‘sudo’ for the user.
     packages = with pkgs; [
       tree
     ];
@@ -79,10 +86,13 @@ in
   environment.systemPackages = with pkgs; [
     nixd
     nil
-    polkit
+    discord
   ];
 
-  nix.settings.experimental-features = ["nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   system.stateVersion = "25.11"; # Did you read the comment?
 }
